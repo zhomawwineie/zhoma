@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0b">
+<title>ZHOMA — Creative Developer & Digital Designer</title>
+<meta name="description" content="ZHOMA (Zhomart) — Creative Developer & Digital Designer from Astana, Kazakhstan.">
+<meta property="og:title" content="ZHOMA — Creative Developer & Digital Designer">
+<meta property="og:description" content="Every project is different. Every solution is tailored.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Cpath d='M8 14c4 14 10 18 16 18h16c6 0 12-4 16-18-6 8-10 10-14 10H22c-4 0-8-2-14-10z' fill='%23c9ccd1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600;900&family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--ink:#e9eaec;--mut:#8b8e94;--line:#26282c;--panel:#141517;--chrome:linear-gradient(180deg,#fff 0%,#aeb2b9 38%,#4a4d53 52%,#cfd2d7 70%,#7c8087 100%)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.6 Onest,system-ui,sans-serif;overflow-x:hidden}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+h1,h2,h3,.logo{font-family:Unbounded,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+section{padding:clamp(80px,12vw,160px) 0}
+h2{font-weight:600;font-size:clamp(28px,4.4vw,56px);line-height:1.1;margin-bottom:28px}
+.mut{color:var(--mut)}
+/* loader */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:99;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+#loader b{font:900 clamp(40px,10vw,110px)/1 Unbounded;background:var(--chrome);-webkit-background-clip:text;color:transparent;animation:pulse 1.2s infinite alternate}
+#loader.off{opacity:0;visibility:hidden}
+@keyframes pulse{to{opacity:.35;letter-spacing:.08em}}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;background:linear-gradient(var(--bg),transparent)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:900;letter-spacing:.06em;font-size:18px}
+.links{display:flex;gap:28px;align-items:center;font-size:15px}
+.links a{color:var(--mut);transition:color .2s}.links a:hover{color:#fff}
+.lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{background:none;border:0;color:var(--mut);font:500 12px Onest;padding:5px 10px;border-radius:99px;cursor:pointer}
+.lang button.on{background:#e9eaec;color:#0a0a0b}
+.burger{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+@media(max-width:860px){.burger{display:block}.links{position:fixed;inset:0;background:rgba(10,10,11,.97);flex-direction:column;justify-content:center;font-size:26px;display:none}.links.open{display:flex}}
+/* hero */
+#hero{min-height:100svh;padding:0;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.big{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:900 clamp(90px,25vw,400px)/.85 Unbounded;letter-spacing:-.04em;background:var(--chrome);-webkit-background-clip:text;color:transparent;white-space:nowrap;user-select:none;z-index:1;pointer-events:none;filter:drop-shadow(0 8px 30px rgba(0,0,0,.7))}
+#stage{position:absolute;inset:0;z-index:0}
+#stage canvas{width:100%;height:100%;display:block}
+#fallback{position:absolute;inset:0;display:none;place-items:center}
+#fallback svg{width:min(520px,80vw)}
+.hero-in{position:relative;z-index:2;width:100%;padding-bottom:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:end;pointer-events:none}
+.hero-in>*{pointer-events:auto}
+.role{font:600 clamp(15px,1.6vw,20px) Unbounded;margin-bottom:12px}
+.hero-in p{color:var(--mut);max-width:44ch}
+.btn{display:inline-block;margin-top:22px;padding:14px 26px;border:1px solid #e9eaec;border-radius:99px;font-weight:500;transition:background .25s,color .25s}
+.btn:hover{background:#e9eaec;color:#0a0a0b}
+.hero-side{text-align:right;font-size:14px;color:var(--mut)}
+.scroll{display:inline-block;width:1px;height:56px;background:linear-gradient(#fff,transparent);margin-top:14px;animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}.hero-side{text-align:left}#hero{align-items:flex-end}}
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:60px}
+.about p{margin-bottom:18px;max-width:60ch}
+.facts{border-top:1px solid var(--line)}
+.facts div{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.facts span:first-child{color:var(--mut)}
+@media(max-width:860px){.about{grid-template-columns:1fr;gap:30px}}
+/* services */
+.svc{border-top:1px solid var(--line)}
+.svc button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;width:100%;padding:24px 0;border-bottom:1px solid var(--line);cursor:pointer;gap:6px 20px}
+.svc b{font:600 clamp(20px,3.2vw,38px)/1.2 Unbounded;transition:transform .35s,color .35s;color:var(--mut)}
+.svc button:hover b,.svc button[aria-expanded=true] b,.svc button:focus-visible b{color:#fff;transform:translateX(14px)}
+.svc i{font-style:normal;font-size:28px;color:var(--mut);transition:transform .35s}
+.svc button[aria-expanded=true] i{transform:rotate(45deg)}
+.svc small{grid-column:1;font-size:16px;color:var(--mut);max-height:0;overflow:hidden;transition:max-height .4s}
+.svc button[aria-expanded=true] small{max-height:80px}
+/* approach */
+#approach{background:var(--panel)}
+#approach blockquote{font:300 clamp(24px,4vw,52px)/1.25 Unbounded;max-width:22ch}
+/* works */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 36px}
+.filters button{background:none;border:1px solid var(--line);color:var(--mut);padding:8px 18px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.filters button.on{background:#e9eaec;color:#0a0a0b;border-color:#e9eaec}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--panel);transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:#555}
+.vis{position:relative;aspect-ratio:16/10;overflow:hidden;display:grid;place-items:center}
+.vis span{font:900 64px Unbounded;color:rgba(255,255,255,.2)}
+.vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cb{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cb h3{font-size:18px;font-weight:600;word-break:break-word}
+.cb p{color:var(--mut);font-size:15px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mut)}
+.tags span{border:1px solid var(--line);padding:2px 9px;border-radius:99px}
+.tags .k{color:#0a0a0b;background:#c9ccd1;border-color:#c9ccd1}
+.row{display:flex;gap:16px;font-size:14px;margin-top:4px}
+.row a{border-bottom:1px solid var(--mut)}
+.note{color:var(--mut);padding:30px;border:1px dashed var(--line)}
+/* case */
+.case h1{font-weight:900;font-size:clamp(32px,6vw,80px);line-height:1.05;margin:16px 0 20px;word-break:break-word}
+.case .vis{aspect-ratio:16/8;margin:30px 0}
+.case h3{margin:34px 0 10px;font-size:16px}
+.case ul{padding-left:20px}.case li{margin-bottom:6px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.shots img{width:100%;border:1px solid var(--line)}
+.back{color:var(--mut);border-bottom:1px solid var(--line)}
+/* contact/footer */
+.ct a.mail{font:600 clamp(22px,4.6vw,60px)/1.2 Unbounded;display:inline-block;border-bottom:2px solid #fff;word-break:break-all;margin:10px 0 26px}
+.ct .row{font-size:17px}
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 36px;justify-content:space-between;align-items:center}
+footer nav{all:unset;display:flex;gap:18px;flex-wrap:wrap}
+footer button{background:none;border:1px solid var(--line);color:var(--ink);padding:8px 16px;border-radius:99px;cursor:pointer;font:inherit}
+/* views / reveal / cursor */
+.view{display:none}.view.on{display:block;animation:in .6s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+#cur{position:fixed;width:34px;height:34px;border:1px solid #fff;border-radius:50%;pointer-events:none;z-index:98;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .2s,height .2s;display:none}
+#cur.h{width:64px;height:64px}
+@media(pointer:fine){#cur{display:block}}
+
+/* ===== LUXURY / CHROME UPGRADE ===== */
+:root{--ch:linear-gradient(100deg,#6b6f76 0%,#fff 22%,#9a9ea6 40%,#fff 58%,#5b5f66 78%,#e6e8ec 100%);--ease:cubic-bezier(.22,1,.36,1)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:97;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#prog{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--ch);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+body>nav::before{content:"";position:absolute;inset:0;z-index:-1;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,10,11,.74);border-bottom:1px solid var(--line);opacity:0;transition:opacity .4s}
+body>nav.sc::before{opacity:1}
+.logo{background:var(--ch);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position .8s var(--ease)}
+.logo:hover{background-position:100% 0}
+/* loader */
+#loader div{text-align:center}
+#loader b{display:block;background:linear-gradient(100deg,#4a4d53 30%,#fff 50%,#4a4d53 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 1.6s linear infinite}
+@keyframes sweep{to{background-position:-150% 0}}
+.lb{display:block;height:1px;width:0;margin:24px auto 0;background:var(--ch);animation:ld 1.6s var(--ease) forwards}
+@keyframes ld{to{width:min(240px,60vw)}}
+#loader.off{transform:scale(1.04)}
+#loader{transition:opacity .8s,visibility .8s,transform .8s var(--ease)}
+/* hero */
+#hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 55% 48% at 50% 44%,rgba(255,255,255,.10),transparent 70%),radial-gradient(ellipse 90% 35% at 50% 100%,#000,transparent)}
+.big{animation:bigin 2.4s var(--ease) .7s both}
+@keyframes bigin{from{opacity:0;letter-spacing:.07em}}
+.hero-in>*{animation:rise 1.2s var(--ease) 1.8s both}.hero-in>*:last-child{animation-delay:2.05s}
+@keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(8px)}}
+#stage canvas{animation:fadein 3s cubic-bezier(.16,1,.3,1) both}@keyframes fadein{from{opacity:0;filter:blur(16px) brightness(.4);transform:scale(1.08)}to{opacity:.8;filter:blur(3px) brightness(1);transform:none}}
+#hero::before{animation:glow 3s ease .2s both}@keyframes glow{from{opacity:0}}
+.big,#stage canvas,.hero-in>*,#hero::before{animation-play-state:paused}body.go .big,body.go #stage canvas,body.go .hero-in>*,body.go #hero::before{animation-play-state:running}
+/* buttons */
+.btn{position:relative;transition:background .3s,color .3s,translate .5s var(--ease),border-color .3s}
+.btn:hover{border-color:#fff;box-shadow:0 0 40px -8px rgba(255,255,255,.5)}
+/* reveal + word mask */
+.rv{opacity:0;transform:translateY(32px);filter:blur(10px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease) calc(var(--i)*.07s)}
+.rv.in .w>span{transform:none}
+.facts div{transition:padding .4s var(--ease),background .4s}.facts div:hover{padding-left:12px;background:linear-gradient(90deg,rgba(255,255,255,.05),transparent)}
+#approach{background:radial-gradient(ellipse 70% 120% at 85% 0%,#1c1d21,var(--panel) 60%)}
+/* cards */
+.grid{gap:28px}
+.card{position:relative;background:linear-gradient(160deg,#17181b,#0e0e10);border-color:#2a2c31;overflow:hidden}
+.card.rv{transition:opacity .9s var(--ease),filter .9s var(--ease),transform .9s var(--ease)}
+.card.rdy{transition:transform .35s var(--ease),border-color .4s,box-shadow .5s}
+.card.rdy{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card.rdy:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px);border-color:#70747c;box-shadow:0 34px 60px -30px #000}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.12),transparent 55%);opacity:0;transition:opacity .4s}
+.card:hover::after{opacity:1}
+.card .vis img,.card .vis svg{transition:transform 1.2s var(--ease)}
+.card:hover .vis img,.card:hover .vis svg{transform:scale(1.08)}
+.vis::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.idx{position:absolute;top:16px;left:18px;z-index:3;font:600 12px Unbounded;letter-spacing:.14em;color:#fff;opacity:.85}
+.arr{position:absolute;top:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--chrome);color:#0a0a0b;font-size:18px;opacity:0;transform:translateY(-8px) scale(.8);transition:.5s var(--ease)}
+.card:hover .arr,.card:focus-within .arr{opacity:1;transform:none}
+.cb h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.row a{position:relative;z-index:3}
+#feat .card:first-child{grid-column:span 2}#feat .card:first-child .vis{aspect-ratio:16/8}#feat .card:first-child h3{font-size:24px}
+@media(max-width:700px){#feat .card:first-child{grid-column:auto}#feat .card:first-child .vis{aspect-ratio:16/10}}
+/* page transitions */
+.view.on{display:block;animation:vin .8s var(--ease)}
+@keyframes vin{from{opacity:0;filter:blur(12px);transform:translateY(18px) scale(.985)}}
+.view.out{display:block;pointer-events:none;animation:vout .3s ease forwards}
+@keyframes vout{to{opacity:0;filter:blur(10px);transform:scale(.985)}}
+.case>*{animation:rise .9s var(--ease) both}.case>:nth-child(2){animation-delay:.06s}.case>:nth-child(3){animation-delay:.12s}.case>:nth-child(4){animation-delay:.18s}.case>:nth-child(n+5){animation-delay:.24s}
+.next{display:block;margin-top:80px;padding:34px 0;border-top:1px solid var(--line);transition:padding .5s var(--ease)}
+.next:hover{padding-left:18px}.next small{display:block;color:var(--mut)}.next b{font:600 clamp(24px,4vw,48px) Unbounded;word-break:break-word}
+@media(prefers-reduced-motion:reduce){.rv,.w>span{opacity:1;transform:none;filter:none}}
+
+/* ===== v3: bull stage, sync states ===== */
+#hero{background:#020203}
+#stage{z-index:0;pointer-events:none}#stage canvas{filter:blur(3px);opacity:.8}
+.hero-in{z-index:3}
+.big{opacity:1;z-index:2}
+#fallback{z-index:0;pointer-events:none}#fallback img{width:min(980px,96vw);height:auto;display:block;mix-blend-mode:screen;filter:blur(3px);opacity:.8}
+.grid>.note{grid-column:1/-1}
+.note.sync{border-style:solid;border-color:#3a3d43;background:linear-gradient(160deg,#17181b,#0e0e10)}
+.note.sync .btn{margin-top:14px;padding:10px 22px;background:none;color:inherit;font:inherit;cursor:pointer}
+.note.sync .btn:hover{background:#e9eaec;color:#0a0a0b}
+.card.sk{pointer-events:none}.card.sk::after{display:none}
+.sk .vis{background:linear-gradient(100deg,#141517 30%,#26282d 50%,#141517 70%);background-size:250% 100%;animation:sweep 1.4s linear infinite}
+.sk .cb i{display:block;height:12px;border-radius:6px;background:#1d1e22}.sk .cb i:nth-child(1){width:62%;height:16px}.sk .cb i:nth-child(2){width:92%}.sk .cb i:nth-child(3){width:48%}
+.case.noanim>*{animation:none}
+#v-works .grid{margin-top:40px}
+</style>
+</head>
+<body>
+<div id="loader"><div><b>ZHOMA</b><i class="lb"></i></div></div>
+<div id="prog" aria-hidden="true"></div>
+<div id="cur"></div>
+<nav><div class="wrap">
+ <a class="logo" href="#/">ZHOMA</a>
+ <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+ <div class="links" id="links">
+  <a href="#/" data-i="n_home"></a><a href="#/works" data-i="n_works"></a><a href="#/about" data-i="n_about"></a><a href="#/services" data-i="n_serv"></a><a href="#/contact" data-i="n_cont"></a>
+  <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ru">RU</button><button data-l="kk">KZ</button></div>
+ </div>
+</div></nav>
+
+<main>
+<div class="view" id="v-home">
+ <section id="hero">
+  <div class="big" aria-hidden="true">ZHOMA</div>
+  <div id="stage" role="img" aria-label="Interactive 3D chrome ring"></div>
+  <div id="fallback"></div>
+  <div class="wrap hero-in">
+   <div><div class="role" data-i="role"></div><p data-i="intro"></p><a class="btn" href="#/works" data-i="cta"></a></div>
+   <div class="hero-side"><div>Astana, Kazakhstan</div><span class="scroll" aria-hidden="true"></span></div>
+  </div>
+ </section>
+ <section id="about"><div class="wrap about">
+  <div class="rv"><h2 data-i="a_h"></h2><p data-i="a_p1"></p><p data-i="a_p2"></p></div>
+  <div class="facts rv"><div><span data-i="f1"></span><span>Zhomart (Жомарт)</span></div><div><span data-i="f2"></span><span>Astana, KZ</span></div><div><span data-i="f3"></span><span>AITU</span></div><div><span data-i="f4"></span><span>EN · RU · KZ</span></div></div>
+ </div></section>
+ <section id="services"><div class="wrap"><h2 class="rv" data-i="s_h"></h2><div class="svc rv" id="svc"></div></div></section>
+ <section id="approach"><div class="wrap rv"><blockquote data-i="ap"></blockquote><p class="mut" style="margin-top:24px" data-i="tag"></p></div></section>
+ <section id="featured"><div class="wrap"><h2 class="rv" data-i="w_h"></h2><div class="grid" id="feat"></div><p style="margin-top:28px"><a class="btn" href="#/works" data-i="all_w"></a></p></div></section>
+ <section id="contact" class="ct"><div class="wrap rv"><h2 data-i="c_h"></h2><p class="mut" data-i="c_p"></p><a class="mail" href="mailto:zomart291@gmail.com">zomart291@gmail.com</a>
+  <div class="row"><a href="https://t.me/zhomaf" target="_blank" rel="noopener">Telegram</a><a href="https://github.com/zhomawwineie" target="_blank" rel="noopener">GitHub</a></div></div></section>
+</div>
+
+<div class="view" id="v-works"><section><div class="wrap"><h2 data-i="w_h"></h2><p class="mut" data-i="w_sub"></p><p style="margin:22px 0 8px"><a class="btn" href="https://github.com/zhomawwineie" target="_blank" rel="noopener" data-i="gh_top"></a></p><div class="grid" id="grid"></div></div></section></div>
+<div class="view" id="v-case"><section><div class="wrap case" id="case"></div></section></div>
+</main>
+
+<footer><div class="wrap">
+ <div><b class="logo">ZHOMA</b><div>© 2026 ZHOMA · Zhomart</div></div>
+ <nav><a href="#/works" data-i="n_works"></a><a href="#/about" data-i="n_about"></a><a href="#/contact" data-i="n_cont"></a><a href="https://github.com/zhomawwineie" target="_blank" rel="noopener">GitHub</a><a href="https://t.me/zhomaf" target="_blank" rel="noopener">Telegram</a><a href="mailto:zomart291@gmail.com">Email</a></nav>
+ <button id="top" data-i="top"></button>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ========= CONFIG ========= */
+const CFG={user:'zhomawwineie',exclude:[/* 'repo-name-to-hide' */],ttl:3600e3,featured:5,forks:false,archived:true,enrich:9,seed:['biology','biology-zhomart','stomotologya-proverka','mebelproject','kolbasa','project']};
+
+/* ========= i18n ========= */
+const T={
+en:{n_home:'Home',n_works:'Works',n_about:'About',n_serv:'Services',n_cont:'Contact',role:'Creative Developer & Digital Designer',intro:'I build websites and digital products shaped around each client’s needs, from first sketch to working code.',cta:'Explore My Work',a_h:'About',a_p1:'I’m Zhomart, a developer and digital creator based in Astana, Kazakhstan, studying at Astana IT University. I’m interested in programming, digital design and web development.',a_p2:'I’ve worked with clients and adapt my design and development approach to every project’s requirements. My long-term ambition is to become an outstanding developer.',f1:'Name',f2:'Based in',f3:'Studying at',f4:'Languages',s_h:'Services',ap:'I don’t believe in one-size-fits-all solutions. Every project deserves its own approach, design, and execution.',tag:'Every project is different. Every solution is tailored.',w_h:'Selected Works',w_sub:'Seven websites I built. Each card opens the live site.',all_w:'All projects',c_h:'Let’s talk',c_p:'Have a project in mind? Write to me on Telegram or by email.',top:'Back to top',gh_all:'All repositories on GitHub',seedn:'Live sync is unavailable right now, so these are the repositories saved in the site. Each one opens on GitHub.',back:'Back to Works',load:'Loading projects from GitHub…',err:'GitHub could not be reached. Try again in a minute.',empty:'No public projects to show yet.',repo:'GitHub repository',live:'Live Demo',upd:'Updated',ov:'Overview',feat:'Features',tech:'Technologies',shots:'Screenshots',nodata:'The repository has no README or description yet, so there is nothing more to verify.',
+F:{all:'All',websites:'Websites',applications:'Applications',education:'Education',experiments:'Experiments',other:'Other'},
+S:[['Website Development','Fast, clean, maintainable sites built for the task.'],['UI/UX & Web Design','Interfaces shaped around people and brand.'],['Landing Pages','Focused single pages that drive one action.'],['E-commerce Websites','Storefronts that are easy to run and easy to buy from.'],['Business Websites','A clear, credible web presence for companies.'],['Custom Digital Solutions','When off-the-shelf doesn’t fit, I build what does.'],['Web Applications','Interactive products with real logic behind them.']]},
+ru:{n_home:'Главная',n_works:'Работы',n_about:'Обо мне',n_serv:'Услуги',n_cont:'Контакты',role:'Креативный разработчик и цифровой дизайнер',intro:'Создаю сайты и цифровые продукты под задачи каждого клиента: от первого наброска до рабочего кода.',cta:'Смотреть работы',a_h:'Обо мне',a_p1:'Я Жомарт, разработчик и цифровой креатор из Астаны, Казахстан. Учусь в Astana IT University. Меня интересуют программирование, цифровой дизайн и веб-разработка.',a_p2:'Имею опыт работы с клиентами и подстраиваю подход к дизайну и разработке под требования каждого проекта. Моя долгосрочная цель — стать выдающимся разработчиком.',f1:'Имя',f2:'Город',f3:'Учусь в',f4:'Языки',s_h:'Услуги',ap:'Я не верю в универсальные решения. Каждый проект заслуживает собственного подхода, дизайна и реализации.',tag:'Каждый проект уникален. Каждое решение — индивидуально.',w_h:'Избранные работы',w_sub:'Семь сайтов, которые я сделал. Каждая карточка открывает живой сайт.',all_w:'Все проекты',c_h:'Давайте поговорим',c_p:'Есть проект? Напишите мне в Telegram или на почту.',top:'Наверх',gh_all:'Все репозитории на GitHub',seedn:'Синхронизация сейчас недоступна, поэтому показаны сохранённые в сайте репозитории. Каждый открывается на GitHub.',back:'Назад к работам',load:'Загружаю проекты с GitHub…',err:'Не удалось связаться с GitHub. Попробуйте через минуту.',empty:'Публичных проектов пока нет.',repo:'Репозиторий GitHub',live:'Живая демо',upd:'Обновлено',ov:'Обзор',feat:'Возможности',tech:'Технологии',shots:'Скриншоты',nodata:'В репозитории пока нет README и описания, поэтому проверить больше нечего.',
+F:{all:'Все',websites:'Сайты',applications:'Приложения',education:'Обучение',experiments:'Эксперименты',other:'Другое'},
+S:[['Разработка сайтов','Быстрые, чистые и поддерживаемые сайты под задачу.'],['UI/UX и веб-дизайн','Интерфейсы, выстроенные вокруг людей и бренда.'],['Лендинги','Сфокусированные страницы, ведущие к одному действию.'],['Интернет-магазины','Магазины, которыми удобно управлять и в которых удобно покупать.'],['Сайты для бизнеса','Понятное и надёжное присутствие компании в сети.'],['Индивидуальные цифровые решения','Когда готовое не подходит, я создаю то, что подойдёт.'],['Веб-приложения','Интерактивные продукты с настоящей логикой внутри.']]},
+kk:{n_home:'Басты бет',n_works:'Жұмыстар',n_about:'Мен туралы',n_serv:'Қызметтер',n_cont:'Байланыс',role:'Креативті әзірлеуші және цифрлық дизайнер',intro:'Әр клиенттің қажеттілігіне сай сайттар мен цифрлық өнімдер жасаймын: алғашқы эскизден жұмыс кодына дейін.',cta:'Жұмыстарымды көру',a_h:'Мен туралы',a_p1:'Мен Жомартпын, Астанада (Қазақстан) тұратын әзірлеуші және цифрлық креатормын. Astana IT University-де оқимын. Бағдарламалау, цифрлық дизайн және веб-әзірлеуге қызығамын.',a_p2:'Клиенттермен жұмыс тәжірибем бар, дизайн мен әзірлеу тәсілін әр жобаның талабына бейімдеймін. Ұзақ мерзімді мақсатым — өте мықты әзірлеуші болу.',f1:'Аты',f2:'Қала',f3:'Оқитын жері',f4:'Тілдер',s_h:'Қызметтер',ap:'Мен әмбебап шешімдерге сенбеймін. Әр жоба өз тәсілін, дизайнын және орындалуын лайық.',tag:'Әр жоба ерекше. Әр шешім жеке.',w_h:'Таңдаулы жұмыстар',w_sub:'Мен жасаған жеті сайт. Әр карточка сайтты ашады.',all_w:'Барлық жобалар',c_h:'Сөйлесейік',c_p:'Жобаңыз бар ма? Telegram немесе пошта арқылы жазыңыз.',top:'Жоғары',gh_all:'GitHub-тағы барлық репозиторийлер',seedn:'Синхрондау қазір қолжетімсіз, сондықтан сайтта сақталған репозиторийлер көрсетілді. Әрқайсысы GitHub-та ашылады.',back:'Жұмыстарға оралу',load:'GitHub жобалары жүктелуде…',err:'GitHub-қа қосылу мүмкін болмады. Бір минуттан кейін қайталаңыз.',empty:'Көрсетуге болатын ашық жобалар әлі жоқ.',repo:'GitHub репозиторийі',live:'Live Demo',upd:'Жаңартылды',ov:'Шолу',feat:'Мүмкіндіктер',tech:'Технологиялар',shots:'Скриншоттар',nodata:'Репозиторийде README не сипаттама жоқ, сондықтан тексеретін басқа ақпарат жоқ.',
+F:{all:'Барлығы',websites:'Сайттар',applications:'Қосымшалар',education:'Оқу',experiments:'Эксперименттер',other:'Басқа'},
+S:[['Веб-сайт әзірлеу','Тапсырмаға арналған жылдам, таза әрі қолдауға жеңіл сайттар.'],['UI/UX және веб-дизайн','Адамдар мен бренд төңірегінде құрылған интерфейстер.'],['Лендингтер','Бір әрекетке бағыттайтын нақты беттер.'],['Интернет-дүкендер','Басқаруға да, сатып алуға да ыңғайлы дүкендер.'],['Бизнес сайттары','Компанияның интернеттегі анық әрі сенімді бейнесі.'],['Жеке цифрлық шешімдер','Дайын шешім келмесе, өзіңізге керегін жасаймын.'],['Веб-қосымшалар','Ішінде нақты логикасы бар интерактивті өнімдер.']]}
+};
+Object.assign(T.en,{open:'Open site',gh_top:'My GitHub ↗'});Object.assign(T.ru,{open:'Открыть сайт',gh_top:'Мой GitHub ↗'});Object.assign(T.kk,{open:'Сайтты ашу',gh_top:'Менің GitHub ↗'});
+Object.assign(T.en,{cs:'Case study',nx:'Next project',bullA:'Interactive 3D chrome ring sculpture'});
+Object.assign(T.ru,{cs:'Кейс',nx:'Следующий проект',bullA:'Интерактивная 3D-скульптура хромированного кольца'});
+Object.assign(T.kk,{cs:'Кейс',nx:'Келесі жоба',bullA:'Интерактивті 3D хромдалған сақина мүсіні'});
+Object.assign(T.en,{cachen:'GitHub is unreachable right now, so a recently saved copy of my repositories is shown.',why_net:'No connection to api.github.com.',why_rate:'GitHub’s request limit for this network was reached. Please try again later.',why_user:'GitHub account not found.',why_http:'GitHub returned an error (HTTP {n}).',retry:'Retry'});
+Object.assign(T.ru,{cachen:'GitHub сейчас недоступен, поэтому показана недавно сохранённая копия моих репозиториев.',why_net:'Нет соединения с api.github.com.',why_rate:'Достигнут лимит запросов GitHub для этой сети. Попробуйте позже.',why_user:'Аккаунт GitHub не найден.',why_http:'GitHub вернул ошибку (HTTP {n}).',retry:'Повторить'});
+Object.assign(T.kk,{cachen:'GitHub қазір қолжетімсіз, сондықтан репозиторийлердің жақында сақталған көшірмесі көрсетілді.',why_net:'api.github.com серверіне қосылу мүмкін болмады.',why_rate:'Бұл желі үшін GitHub сұраныс шегіне жетті. Кейінірек қайталап көріңіз.',why_user:'GitHub аккаунты табылмады.',why_http:'GitHub қате қайтарды (HTTP {n}).',retry:'Қайталау'});
+let L=localStorage.getItem('zhoma_lang');if(!T[L])L='en';
+const t=k=>T[L][k]??T.en[k];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+
+function applyLang(){
+ document.documentElement.lang=L;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+ const m=$('meta[name=description]');
+ m.content={en:'ZHOMA (Zhomart) — Creative Developer & Digital Designer from Astana, Kazakhstan.',ru:'ZHOMA (Жомарт) — креативный разработчик и цифровой дизайнер из Астаны, Казахстан.',kk:'ZHOMA (Жомарт) — Астанадағы креативті әзірлеуші және цифрлық дизайнер.'}[L];
+ renderServices();wordSplit();
+ $('#stage').setAttribute('aria-label',t('bullA'));
+}
+function wordSplit(){
+ document.querySelectorAll('h2[data-i]').forEach(h=>{
+  const w=h.textContent.trim().split(/\s+/);
+  h.setAttribute('aria-label',w.join(' '));
+  h.innerHTML=w.map((x,i)=>`<span class="w" aria-hidden="true"><span style="--i:${i}">${esc(x)}</span></span>`).join(' ');
+  h.classList.add('rv');
+ });
+}
+function renderServices(){
+ $('#svc').innerHTML=T[L].S.map((s,i)=>`<button aria-expanded="false"><b>${esc(s[0])}</b><i>+</i><small>${esc(s[1])}</small></button>`).join('');
+ document.querySelectorAll('#svc button').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('#svc button').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',String(!o))});
+}
+
+const SITES=[{name:"project1",theme:'mount',url:'https://zhomawwineie.github.io/project1/',live:'https://zhomawwineie.github.io/project1/',imgs:[],det:true,md:'',desc:'',topics:[],langs:[],n:{"en": "7 Peaks", "ru": "7 вершин", "kk": "7 шың"},tag:{"en": "Mountains", "ru": "Горы", "kk": "Таулар"},d:{"en": "A website about seven mountain peaks.", "ru": "Сайт про семь вершин и горы.", "kk": "Жеті шың және таулар туралы сайт."}},{name:"mebelproject",theme:'furn',url:'https://zhomawwineie.github.io/mebelproject/',live:'https://zhomawwineie.github.io/mebelproject/',imgs:[],det:true,md:'',desc:'',topics:[],langs:[],n:{"en": "Furniture", "ru": "Мебель", "kk": "Жиһаз"},tag:{"en": "Furniture", "ru": "Мебель", "kk": "Жиһаз"},d:{"en": "A website for a furniture project.", "ru": "Сайт мебельной тематики.", "kk": "Жиһаз тақырыбындағы сайт."}},{name:"kolbasa",theme:'food',url:'https://zhomawwineie.github.io/kolbasa/',live:'https://zhomawwineie.github.io/kolbasa/',imgs:[],det:true,md:'',desc:'',topics:[],langs:[],n:{"en": "Kolbasa", "ru": "Колбаса", "kk": "Шұжық"},tag:{"en": "Meat products", "ru": "Мясное", "kk": "Ет өнімдері"},d:{"en": "A website about meat products and sausages.", "ru": "Сайт про мясную продукцию и колбасы.", "kk": "Ет өнімдері мен шұжықтар туралы сайт."}},{name:"stomotologya-proverka",theme:'dental',url:'https://zhomawwineie.github.io/stomotologya-proverka/',live:'https://zhomawwineie.github.io/stomotologya-proverka/',imgs:[],det:true,md:'',desc:'',topics:[],langs:[],n:{"en": "Dentistry", "ru": "Стоматология", "kk": "Стоматология"},tag:{"en": "Dental", "ru": "Стоматология", "kk": "Стоматология"},d:{"en": "A website for a dental clinic theme.", "ru": "Сайт стоматологической тематики.", "kk": "Стоматология тақырыбындағы сайт."}},{name:"biology-zhomart",theme:'memb',url:'https://zhomawwineie.github.io/biology-zhomart/',live:'https://zhomawwineie.github.io/biology-zhomart/',imgs:[],det:true,md:'',desc:'',topics:[],langs:[],n:{"en": "Membrane", "ru": "Мембрана", "kk": "Мембрана"},tag:{"en": "Biology", "ru": "Биология", "kk": "Биология"},d:{"en": "A project about the cell membrane.", "ru": "Проект про клеточную мембрану.", "kk": "Жасуша мембранасы туралы жоба."}},{name:"biology",theme:'bio',url:'https://zhomawwineie.github.io/biology/',live:'https://zhomawwineie.github.io/biology/',imgs:[],det:true,md:'',desc:'',topics:[],langs:[],n:{"en": "Biology", "ru": "Биология", "kk": "Биология"},tag:{"en": "School", "ru": "Школьное", "kk": "Мектеп"},d:{"en": "A school biology project.", "ru": "Школьный проект по биологии.", "kk": "Биологиядан мектеп жобасы."}},{name:"project",theme:'dsg',url:'https://zhomawwineie.github.io/project/',live:'https://zhomawwineie.github.io/project/',imgs:[],det:true,md:'',desc:'',topics:[],langs:[],n:{"en": "Design", "ru": "Дизайн", "kk": "Дизайн"},tag:{"en": "Design", "ru": "Дизайн", "kk": "Дизайн"},d:{"en": "A design-focused website.", "ru": "Сайт с упором на дизайн.", "kk": "Дизайнға бағытталған сайт."}}];
+/* ========= GitHub sync (unused: works are a static list) ========= */
+const API='https://api.github.com',CK='zhoma_repos';
+const RL={left:null,reset:0};
+let REPOS=null,REPOP=null,FILTER='all',FORCE=false,SYNC={state:'idle',err:null,status:0},LAST={t:0,etag:null};
+/* storage can throw (private mode / quota): never let that look like a failed sync */
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+class SyncError extends Error{constructor(kind,status){super(kind);this.kind=kind;this.status=status||0}}
+async function gj(u,o){
+ o=o||{};const c=new AbortController(),to=setTimeout(()=>c.abort(),o.ms||12000);let r;
+ const h={Accept:o.accept||'application/vnd.github+json'};if(o.etag)h['If-None-Match']=o.etag;
+ try{r=await fetch(u,{headers:h,signal:c.signal})}catch(e){throw new SyncError('net')}finally{clearTimeout(to)}
+ const left=r.headers.get('x-ratelimit-remaining');
+ if(left!==null){RL.left=+left;RL.reset=(+r.headers.get('x-ratelimit-reset')||0)*1000}
+ if(r.ok||r.status===304)return r;
+ if(r.status===404)throw new SyncError('user',404);
+ if(r.status===429||(r.status===403&&(left==='0'||/rate limit/i.test(r.statusText||'')||left===null)))throw new SyncError('rate',r.status);
+ throw new SyncError('http',r.status);
+}
+async function gjr(u,o){try{return await gj(u,o)}catch(e){if(e.kind==='net'||(e.kind==='http'&&e.status>=500)){await new Promise(r=>setTimeout(r,800));return gj(u,o)}throw e}}
+const IMG=/!\[[^\]]*\]\(([^)\s]+)[^)]*\)|<img[^>]+src=["']([^"']+)["']/gi;
+function classify(r,md,langs){
+ const x=[r.name,r.description,(r.topics||[]).join(' '),md.slice(0,3000)].join(' ').toLowerCase();
+ let c='other';
+ if(/learn|course|lesson|assignment|homework|university|aitu|tutorial|practice|study|lab\d|курс|учеб|лаборатор/.test(x))c='education';
+ else if(/experiment|sandbox|playground|prototype|concept|shader|three\.?js|webgl|test/.test(x))c='experiments';
+ else if(r.has_pages||r.homepage||/landing|website|portfolio|storefront|shop|store|\bsite\b|сайт/.test(x))c='websites';
+ else if(/\bapp\b|api|bot|dashboard|cli|server|flask|django|express|react native|application|приложен/.test(x)||langs.some(l=>/Python|Java|Kotlin|Dart|C\+\+|C#|Go|Rust|Swift/.test(l)))c='applications';
+ return c;
+}
+function absImg(u,r){if(/^https?:/.test(u))return u;if(u.startsWith('data:'))return null;return `https://raw.githubusercontent.com/${CFG.user}/${r.name}/${r.default_branch}/${u.replace(/^\.?\//,'')}`;}
+const liveOf=r=>r.homepage&&/^https?:\/\//.test(r.homepage)?r.homepage:r.has_pages?`https://${CFG.user}.github.io/${r.name==`${CFG.user}.github.io`?'':r.name}`:null;
+/* list endpoint already has name, description, language, topics, homepage, dates: one request is enough for every card */
+function base(r){const l=r.language?[r.language]:[];return{name:r.name,desc:r.description||'',url:r.html_url,branch:r.default_branch,topics:r.topics||[],updated:r.pushed_at||r.updated_at,langs:l,md:'',imgs:[],live:liveOf(r),cat:classify(r,'',l),det:false}}
+/* README + language breakdown are fetched lazily, a few at a time, and never when the rate limit is nearly used up */
+async function detail(p){
+ if(p.det||p._busy||(RL.left!==null&&RL.left<6))return p;p._busy=1;
+ try{
+  const [l,m]=await Promise.all([
+   gj(`${API}/repos/${CFG.user}/${p.name}/languages`).then(r=>r.json()).catch(()=>null),
+   gj(`${API}/repos/${CFG.user}/${p.name}/readme`,{accept:'application/vnd.github.raw'}).then(r=>r.text()).catch(()=>null)]);
+  if(l&&Object.keys(l).length)p.langs=Object.keys(l);
+  if(m!==null){p.md=m.slice(0,12000);p.imgs=[];let x;IMG.lastIndex=0;
+   while((x=IMG.exec(p.md))){const u=absImg(x[1]||x[2],{name:p.name,default_branch:p.branch});if(u&&!/shields\.io|badge|github\.com\/.*\/workflows/i.test(u))p.imgs.push(u)}
+   p.imgs=p.imgs.slice(0,7)}
+  p.cat=classify({name:p.name,description:p.desc,topics:p.topics,has_pages:!!p.live,homepage:p.live},p.md,p.langs);
+  p.det=RL.left!==0&&(l!==null||m!==null);
+ }finally{p._busy=0}
+ return p;
+}
+function saveCache(){
+ if(!REPOS)return;const d=REPOS.map(({_busy,...x})=>x);
+ if(!store.set(CK,{t:LAST.t,etag:LAST.etag,d}))store.set(CK,{t:LAST.t,etag:LAST.etag,d:d.map(x=>({...x,md:x.md.slice(0,1500),imgs:x.imgs.slice(0,2)}))});
+}
+const seeds=()=>CFG.seed.map(n=>({name:n,desc:'',url:`https://github.com/${CFG.user}/${n}`,branch:'main',topics:[],updated:'',langs:['HTML'],md:'',imgs:[],live:null,cat:'other',det:true}));
+async function loadRepos(){SYNC={state:'live',err:null,status:0};return SITES}
+async function loadReposOld(){
+ const c=store.get(CK),ok=c&&Array.isArray(c.d)&&c.d.length;
+ if(ok)c.d.forEach(x=>{if(x.det===undefined)x.det=!!(x.md||(x.imgs&&x.imgs.length))});
+ if(ok&&!FORCE&&Date.now()-c.t<CFG.ttl){LAST={t:c.t,etag:c.etag||null};SYNC={state:'live',err:null,status:0};return c.d}
+ FORCE=false;
+ try{
+  const all=[];let etag=null;
+  for(let pg=1;pg<=10;pg++){
+   const r=await gjr(`${API}/users/${encodeURIComponent(CFG.user)}/repos?type=owner&sort=pushed&direction=desc&per_page=100&page=${pg}`,{etag:pg===1&&ok&&c.etag&&c.d.length<100?c.etag:undefined});
+   if(r.status===304){LAST={t:Date.now(),etag:c.etag};store.set(CK,{...c,t:LAST.t});SYNC={state:'live',err:null,status:0};return c.d}
+   if(pg===1)etag=r.headers.get('etag');
+   const a=await r.json();all.push(...a);if(a.length<100)break;
+  }
+  const old=new Map((ok?c.d:[]).map(x=>[x.name,x]));
+  const list=all.filter(r=>!r.private&&(CFG.forks||!r.fork)&&(CFG.archived||!r.archived)&&r.size>0&&r.name!==CFG.user&&!CFG.exclude.includes(r.name)).map(r=>{
+   const b=base(r),o=old.get(r.name);
+   return o&&o.det&&o.updated===b.updated?{...b,langs:o.langs,md:o.md,imgs:o.imgs,cat:o.cat,det:true}:b;
+  });
+  LAST={t:Date.now(),etag};REPOS=list;saveCache();
+  SYNC={state:'live',err:null,status:0};return list;
+ }catch(e){
+  (e.kind==='net'||e.kind==='rate'?console.info:console.warn)('[ZHOMA] GitHub sync unavailable, using '+(ok?'cached':'built-in')+' list:',e.kind||e.name,e.status||'',e.message||'',e.kind==='rate'&&RL.reset?'resets '+new Date(RL.reset).toLocaleTimeString():'');
+  const k=e.kind||'net';
+  if(ok){LAST={t:c.t,etag:c.etag||null};SYNC={state:'cache',err:k,status:e.status};return c.d}
+  SYNC={state:'seed',err:k,status:e.status};return seeds();
+ }
+}
+
+/* ========= UI for repos ========= */
+const hue=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0;
+function themeOf(p){
+ const test=x=>[[/biolog|биолог|\bdna\b|cell/,'bio'],[/stomat|dental|dentist|tooth|зуб|стомат/,'dental'],[/mebel|furnit|мебел|sofa|chair/,'furn'],[/kolbas|sausage|колбас|meat|мясо/,'food']].find(r=>r[0].test(x));
+ const r=test((p.name+' '+p.desc+' '+p.topics.join(' ')).toLowerCase())||test(p.md.slice(0,1500).toLowerCase());
+ return r?r[1]:'gen';
+}
+const BG={bio:'linear-gradient(135deg,#0b2a20,#1f7a4f)',dental:'linear-gradient(135deg,#0d2a33,#2f8fa0)',furn:'linear-gradient(135deg,#2e1b12,#a2713f)',food:'linear-gradient(135deg,#3d0d0d,#c04a3d)',mount:'linear-gradient(160deg,#0a1a33,#5a86b8)',memb:'linear-gradient(135deg,#1a1033,#7a4fc0)',dsg:'linear-gradient(135deg,#2a0f2e,#e0507f)'};
+function art(k,name){
+ let o='';
+ if(k==='bio'){for(let i=0;i<15;i++){const x=34+i*17,a=Math.sin(i*.6)*42;o+=`<line x1="${x}" y1="${100-a}" x2="${x}" y2="${100+a}" stroke="#d6ffe4" stroke-opacity=".28"/><circle cx="${x}" cy="${100-a}" r="4.5" fill="#b9ffd0"/><circle cx="${x}" cy="${100+a}" r="4.5" fill="#5fe39a"/>`}
+  o+='<circle cx="268" cy="44" r="30" fill="#fff" fill-opacity=".08" stroke="#b9ffd0" stroke-opacity=".5"/><circle cx="260" cy="40" r="9" fill="#b9ffd0" fill-opacity=".5"/><circle cx="48" cy="170" r="18" fill="#fff" fill-opacity=".07" stroke="#b9ffd0" stroke-opacity=".4"/><path d="M285 150c-26-4-38 10-40 34 24 2 40-10 40-34z" fill="#8cf0b0" fill-opacity=".35"/>'}
+ else if(k==='dental'){o='<circle cx="160" cy="100" r="78" fill="#fff" fill-opacity=".07"/><path d="M118 62c0-24 26-28 42-14 16-14 42-10 42 14 0 24-8 30-10 54-2 28-8 44-17 44s-9-28-15-28-6 28-15 28-17-16-19-44c-2-24-8-30-8-54z" fill="#f3fbfc"/><path d="M135 66c6-8 16-8 22 0" stroke="#9fd4dc" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M258 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#d9f6fb"/><path d="M62 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#d9f6fb" fill-opacity=".7"/>'}
+ else if(k==='furn'){o='<rect x="0" y="150" width="320" height="50" fill="#000" fill-opacity=".25"/><rect x="92" y="62" width="136" height="56" rx="16" fill="#ecd9bb"/><rect x="62" y="92" width="30" height="58" rx="12" fill="#d9bf98"/><rect x="228" y="92" width="30" height="58" rx="12" fill="#d9bf98"/><rect x="82" y="112" width="156" height="36" rx="10" fill="#f3e4c8"/><rect x="76" y="148" width="10" height="14" fill="#2b1810"/><rect x="234" y="148" width="10" height="14" fill="#2b1810"/><line x1="276" y1="40" x2="276" y2="150" stroke="#2b1810" stroke-width="4"/><path d="M262 40h28l-6 22h-16z" fill="#f6d79a"/>'}
+ else if(k==='mount'){o='<circle cx="252" cy="46" r="17" fill="#fff" fill-opacity=".9"/><circle cx="252" cy="46" r="30" fill="#fff" fill-opacity=".1"/>';
+  [[30,60],[92,40],[150,30],[212,44],[274,58]].forEach(([x,y])=>{o+=`<path d="M${x-58} 200L${x} ${y+30}L${x+58} 200z" fill="#6f95c4" fill-opacity=".55"/>`});
+  const pk=[[0,130],[40,84],[78,126],[118,62],[160,120],[196,76],[236,128],[276,70],[320,124]];
+  o+=`<path d="M0 200L${pk.map(q=>q.join(' ')).join('L')}L320 200z" fill="#16335a"/>`;
+  [[40,84],[118,62],[196,76],[276,70]].forEach(([x,y])=>{o+=`<path d="M${x} ${y}l-13 22 7-4 6 8 6-8 7 4z" fill="#fff"/>`});
+  o+='<path d="M0 200V160q80-24 160-6t160-4V200z" fill="#0a1a33"/>'}
+ else if(k==='memb'){for(let i=0;i<12;i++){const x=28+i*24;o+=`<line x1="${x-3}" y1="76" x2="${x-3}" y2="98" stroke="#ffe9b0" stroke-opacity=".6" stroke-width="2"/><line x1="${x+3}" y1="76" x2="${x+3}" y2="98" stroke="#ffe9b0" stroke-opacity=".6" stroke-width="2"/><circle cx="${x}" cy="68" r="8" fill="#ffd98a"/><line x1="${x-3}" y1="124" x2="${x-3}" y2="102" stroke="#ffe9b0" stroke-opacity=".6" stroke-width="2"/><line x1="${x+3}" y1="124" x2="${x+3}" y2="102" stroke="#ffe9b0" stroke-opacity=".6" stroke-width="2"/><circle cx="${x}" cy="132" r="8" fill="#ffd98a"/>`}
+  o+='<ellipse cx="160" cy="100" rx="22" ry="48" fill="#c9a4ff" fill-opacity=".85" stroke="#fff" stroke-opacity=".5"/><ellipse cx="160" cy="100" rx="9" ry="30" fill="#5b2fa0" fill-opacity=".7"/><circle cx="270" cy="34" r="12" fill="#fff" fill-opacity=".1"/><circle cx="46" cy="168" r="9" fill="#fff" fill-opacity=".12"/>'}
+ else if(k==='dsg'){o='<circle cx="118" cy="104" r="52" fill="#ffd1a1"/><rect x="132" y="56" width="92" height="92" rx="10" fill="#fff" fill-opacity=".9" transform="rotate(12 178 102)"/><path d="M196 168l46-86 46 86z" fill="#1d1d24"/><circle cx="118" cy="104" r="52" fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".6"/><g><circle cx="40" cy="30" r="8" fill="#ffd1a1"/><circle cx="62" cy="30" r="8" fill="#fff"/><circle cx="84" cy="30" r="8" fill="#1d1d24"/></g>'}
+ else if(k==='food'){o='<rect x="56" y="100" width="208" height="38" rx="19" fill="#b8402e" transform="rotate(-10 160 119)"/><rect x="70" y="106" width="170" height="8" rx="4" fill="#fff" fill-opacity=".25" transform="rotate(-10 160 119)"/>';
+  [[84,52],[140,44],[196,50],[252,58]].forEach(([x,y],i)=>{o+=`<circle cx="${x}" cy="${y}" r="22" fill="#d9776a" stroke="#f6c1b6" stroke-width="3"/><circle cx="${x-7}" cy="${y-5}" r="3" fill="#fff" fill-opacity=".7"/><circle cx="${x+6}" cy="${y+6}" r="3" fill="#fff" fill-opacity=".6"/><circle cx="${x+8}" cy="${y-8}" r="2" fill="#fff" fill-opacity=".5"/>`})}
+ else{o='<rect x="52" y="34" width="216" height="132" rx="10" fill="#000" fill-opacity=".35" stroke="#fff" stroke-opacity=".35"/><line x1="52" y1="58" x2="268" y2="58" stroke="#fff" stroke-opacity=".3"/><circle cx="68" cy="46" r="4" fill="#fff" fill-opacity=".5"/><circle cx="82" cy="46" r="4" fill="#fff" fill-opacity=".5"/><circle cx="96" cy="46" r="4" fill="#fff" fill-opacity=".5"/><rect x="70" y="76" width="90" height="10" rx="5" fill="#fff" fill-opacity=".5"/><rect x="70" y="98" width="150" height="8" rx="4" fill="#fff" fill-opacity=".25"/><rect x="70" y="116" width="120" height="8" rx="4" fill="#fff" fill-opacity=".25"/><rect x="70" y="138" width="50" height="14" rx="7" fill="#fff" fill-opacity=".6"/>'}
+ return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">${o}</svg>`;
+}
+function vis(p){
+ const k=p.theme||themeOf(p),h=hue(p.name)%360,bg=BG[k]||`linear-gradient(${hue(p.name)%180}deg,hsl(${h},8%,12%),hsl(${h},14%,32%))`;
+ return `<div class="vis" style="background:${bg}">${art(k,p.name)}${p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="${esc(p.name)} preview" loading="lazy" onerror="this.remove()">`:''}</div>`;
+}
+function tagsHtml(p){
+ const kind=['education','experiments'].includes(p.cat)?`<span class="k">${esc(t('F')[p.cat])}</span>`:'';
+ return `<div class="tags">${kind}${p.cat==='websites'||p.cat==='applications'?`<span>${esc(t('F')[p.cat])}</span>`:''}${p.langs.slice(0,4).map(l=>`<span>${esc(l)}</span>`).join('')}</div>`;
+}
+function card(p,i=0){
+ const n=p.n[L]||p.n.en,tg=p.tag[L]||p.tag.en,d=p.d[L]||p.d.en;
+ return `<article class="card rv" style="--d:${(i%3)*.08}s"><span class="idx" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="arr" aria-hidden="true">↗</span>${vis(p)}<div class="cb"><h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(n)}</a></h3><p>${esc(d)}</p>
+ <div class="tags"><span class="k">${esc(tg)}</span></div>
+ <div class="row"><a href="${esc(p.url)}" target="_blank" rel="noopener">${t('open')} ↗</a></div></div></article>`;
+}
+const skel=n=>`<p class="note sync" role="status" aria-live="polite">${t('load')}</p>`+Array.from({length:n},()=>'<article class="card sk" aria-hidden="true"><div class="vis"></div><div class="cb"><i></i><i></i><i></i></div></article>').join('');
+async function ensure(box){
+ if(REPOS)return true;
+ box.innerHTML=skel(3);
+ try{REPOP=REPOP||loadRepos();REPOS=await REPOP;return true}
+ catch(e){REPOP=null;box.innerHTML=`<p class="note">${t('err')}</p>`;return false}
+}
+/* shown only when sync genuinely failed; names the real reason in the active language */
+function syncNote(){
+ if(SYNC.state==='live'||SYNC.state==='idle')return '';
+ const why=SYNC.err==='http'?t('why_http').replace('{n}',SYNC.status):t('why_'+SYNC.err);
+ return `<div class="note sync" role="status"><p>${t(SYNC.state==='seed'?'seedn':'cachen')}</p><p class="mut" style="margin-top:6px">${esc(why)}</p><button class="btn" id="retry" type="button">${t('retry')}</button></div>`;
+}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#retry')){REPOS=null;REPOP=null;FORCE=true;ENR=false;route(true)}});
+function paintCard(p){document.querySelectorAll(`.card[data-n="${CSS.escape(p.name)}"]`).forEach(c=>{const v=c.querySelector('.vis'),g=c.querySelector('.tags');if(v)v.outerHTML=vis(p);if(g)g.outerHTML=tagsHtml(p)})}
+let ENR=false;
+async function kick(){return;
+ if(ENR||SYNC.state!=='live'||!REPOS)return;ENR=true;
+ const todo=REPOS.filter(p=>!p.det).slice(0,CFG.enrich);let i=0;
+ await Promise.all([0,1].map(async()=>{while(i<todo.length){if(RL.left!==null&&RL.left<8)return;const p=todo[i++];await detail(p);paintCard(p)}}));
+ saveCache();
+}
+async function renderWorks(){
+ const g=$('#grid');
+ if(!await ensure(g))return;
+ g.innerHTML=syncNote()+(REPOS.length?REPOS.map(card).join(''):`<p class="note">${t('empty')}</p>`);
+ observe();kick();
+}
+async function renderFeat(){
+ const g=$('#feat');
+ if(!await ensure(g))return;
+ g.innerHTML=REPOS.length?REPOS.slice(0,CFG.featured).map(card).join(''):`<p class="note">${t('empty')}</p>`;
+ observe();kick();
+}
+function md2html(s){return esc(s).replace(/\n/g,'<br>')}
+function section(md,re){
+ const parts=md.split(/^#{1,4}\s+/m).slice(1);
+ for(const p of parts){const nl=p.indexOf('\n');if(re.test(p.slice(0,nl)))return p.slice(nl+1).trim()}
+ return '';
+}
+async function renderCase(name,again){
+ const box=$('#case');
+ if(!await ensure(box))return;
+ const p=REPOS.find(r=>r.name===name);
+ if(!p){box.innerHTML=`<a class="back" href="#/works">← ${t('back')}</a><p class="note" style="margin-top:20px">404</p>`;return}
+ document.title=`${p.name} — ZHOMA`;
+ const clean=p.md.replace(IMG,'').replace(/^\s*\[!\[.*$/gm,'');
+ const first=clean.split(/\n\s*\n/).map(x=>x.replace(/^#+\s.*$/gm,'').trim()).find(x=>x.length>40&&!/^[|`<-]/.test(x));
+ const ovSec=section(clean,/overview|about|description|objective|goal|цель|описание|о проекте/i);
+ const ov=(ovSec||first||p.desc||'').slice(0,900);
+ const fSec=section(clean,/feature|функц|возможност|highlights/i);
+ const feats=(fSec.match(/^\s*[-*]\s+(.+)$/gm)||[]).slice(0,10).map(x=>x.replace(/^\s*[-*]\s+/,''));
+ const tech=[...new Set([...p.langs,...p.topics])];
+ box.innerHTML=`<a class="back" href="#/works">← ${t('back')}</a>
+ <h1>${esc(p.name)}</h1><div class="tags">${p.cat!=='other'?`<span class="k">${esc(t('F')[p.cat])}</span>`:''}${p.updated?`<span>${t('upd')}: ${esc((p.updated||'').slice(0,10))}</span>`:''}</div>
+ ${vis(p)}
+ ${p.desc?`<p style="font-size:20px">${esc(p.desc)}</p>`:''}
+ ${ov&&ov!==p.desc?`<h3>${t('ov')}</h3><p>${md2html(ov)}</p>`:''}
+ ${!p.desc&&!ov?`<p class="note">${t('nodata')}</p>`:''}
+ ${feats.length?`<h3>${t('feat')}</h3><ul>${feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+ ${tech.length?`<h3>${t('tech')}</h3><div class="tags">${tech.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+ ${p.imgs.length>1?`<h3>${t('shots')}</h3><div class="shots">${p.imgs.map(u=>`<img src="${esc(u)}" alt="${esc(p.name)} screenshot" loading="lazy" onerror="this.remove()">`).join('')}</div>`:''}
+ <div class="row" style="margin-top:36px;font-size:17px"><a href="${esc(p.url)}" target="_blank" rel="noopener">${t('repo')}</a>${p.live?`<a href="${esc(p.live)}" target="_blank" rel="noopener">${t('live')}</a>`:''}</div>`;
+ box.classList.toggle('noanim',!!again);
+ if(!p.det&&!again)detail(p).then(()=>{if(p.det&&$('#v-case').classList.contains('on')&&decodeURIComponent(location.hash.split('/')[2]||'')===name)renderCase(name,true)});
+ const ix=REPOS.indexOf(p),nx=REPOS[(ix+1)%REPOS.length];
+ if(nx&&nx!==p)box.insertAdjacentHTML('beforeend',`<a class="next" href="#/works/${encodeURIComponent(nx.name)}"><small>${t('nx')} →</small><b>${esc(nx.name)}</b></a>`);
+}
+
+/* ========= router ========= */
+const TITLES={home:'ZHOMA — Creative Developer & Digital Designer',works:'Works — ZHOMA'};
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));}
+let navTok=0;
+function route(instant){
+ const h=location.hash.replace(/^#\/?/,'').split('/'),id=h[0]==='works'?(h[1]?'v-case':'v-works'):'v-home';
+ const cur=document.querySelector('.view.on'),tok=++navTok;
+ if(instant!==true&&!RM&&cur&&(cur.id!==id||id==='v-case')){
+  cur.classList.add('out');
+  setTimeout(()=>{if(tok!==navTok)return;cur.classList.remove('out','on');render()},300);
+ }else render();
+}
+function render(){
+ const [a,b]=location.hash.replace(/^#\/?/,'').split('/');
+ $('#links').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
+ if(a==='works'&&b){show('v-case');window.scrollTo(0,0);renderCase(decodeURIComponent(b))}
+ else if(a==='works'){show('v-works');document.title=TITLES.works;window.scrollTo(0,0);renderWorks()}
+ else{show('v-home');document.title=TITLES.home;renderFeat();
+  const el=['about','services','contact','approach'].includes(a)?document.getElementById(a):null;
+  el?el.scrollIntoView():window.scrollTo(0,0);}
+ observe();
+}
+window.addEventListener('hashchange',()=>route());
+
+/* ========= misc UI ========= */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let io;
+function observe(){
+ io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');if(t.classList.contains('card'))setTimeout(()=>t.classList.add('rdy'),1200);io.unobserve(t)}}),{threshold:.12});
+ document.querySelectorAll('.rv:not(.in)').forEach(e=>{if(RM){e.classList.add('in','rdy')}else io.observe(e)});
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;localStorage.setItem('zhoma_lang',L);applyLang();route(true)});
+$('#burger').onclick=()=>{const o=$('#links').classList.toggle('open');$('#burger').setAttribute('aria-expanded',String(o))};
+$('#top').onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
+const cur=$('#cur');
+addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+document.addEventListener('mouseover',e=>cur.classList.toggle('h',!!e.target.closest('a,button')));
+
+/* ========= premium interactions ========= */
+const prog=$('#prog'),topNav=$('body>nav'),bigT=$('.big');let tick=false;
+addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;
+ prog.style.transform=`scaleX(${m>0?y/m:0})`;topNav.classList.toggle('sc',y>40);
+ if(!RM&&y<innerHeight*1.2)bigT.style.transform=`translate(-50%,calc(-50% + ${y*.18}px))`})},{passive:true});
+if(matchMedia('(pointer:fine)').matches&&!RM){
+ document.addEventListener('pointermove',e=>{
+  const c=e.target.closest&&e.target.closest('.card.rdy');
+  if(c){const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+   c.style.setProperty('--mx',px*100+'%');c.style.setProperty('--my',py*100+'%');c.style.setProperty('--ry',(px-.5)*7+'deg');c.style.setProperty('--rx',(.5-py)*5+'deg')}
+  const b=e.target.closest&&e.target.closest('.btn,.mail');
+  if(b){const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.22}px ${(e.clientY-r.top-r.height/2)*.3}px`}
+ });
+ document.addEventListener('pointerout',e=>{
+  const c=e.target.closest&&e.target.closest('.card');
+  if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}
+  const b=e.target.closest&&e.target.closest('.btn,.mail');
+  if(b&&!b.contains(e.relatedTarget))b.style.translate='';
+ });
+}
+
+/* ========= 3D hero: liquid chrome sculpture (procedural, no external files) ========= */
+const BULL=[{"n":"torso","k":0.12,"j":0.2,"P":[["e",[0.0,1.18,0],[0.95,0.58,0.52],0],["e",[0.62,1.22,0],[0.62,0.64,0.48],0],["e",[-0.74,1.2,0],[0.56,0.52,0.46],0],["e",[0.42,1.64,0],[0.58,0.3,0.32],-0.15],["e",[0.88,0.8,0],[0.4,0.34,0.22],0],["e",[0.68,1.2,0.36],[0.32,0.34,0.15],0],["e",[-0.84,1.1,0.37],[0.36,0.4,0.17],0],["e",[0.68,1.2,-0.36],[0.32,0.34,0.15],0],["e",[-0.84,1.1,-0.37],[0.36,0.4,0.17],0]]},{"n":"head","k":0.07,"j":0.16,"P":[["c",[0.8,1.42,0],[1.42,1.26,0],0.52,0.38],["c",[1.36,1.28,0],[1.92,0.9,0],0.37,0.21],["e",[1.56,1.1,0.17],[0.3,0.28,0.14],0],["e",[1.6,1.4,0.17],[0.17,0.1,0.12],0],["e",[1.98,0.84,0],[0.2,0.17,0.23],0],["e",[1.86,0.7,0],[0.2,0.11,0.14],0],["c",[1.42,1.38,0.26],[1.34,1.34,0.56],0.07,0.04],["e",[1.56,1.1,-0.17],[0.3,0.28,0.14],0],["e",[1.6,1.4,-0.17],[0.17,0.1,0.12],0],["c",[1.42,1.38,-0.26],[1.34,1.34,-0.56],0.07,0.04]]},{"n":"horn","k":0.05,"j":0.07,"P":[["c",[1.46,1.44,0.22],[1.4,1.5,0.5],0.115,0.1],["c",[1.4,1.5,0.5],[1.5,1.63,0.75],0.1,0.08],["c",[1.5,1.63,0.75],[1.74,1.86,0.8],0.08,0.05],["c",[1.74,1.86,0.8],[2.0,2.0,0.62],0.05,0.012],["c",[1.46,1.44,-0.22],[1.4,1.5,-0.5],0.115,0.1],["c",[1.4,1.5,-0.5],[1.5,1.63,-0.75],0.1,0.08],["c",[1.5,1.63,-0.75],[1.74,1.86,-0.8],0.08,0.05],["c",[1.74,1.86,-0.8],[2.0,2.0,-0.62],0.05,0.012]]},{"n":"fleg","k":0.06,"j":0.14,"P":[["c",[0.78,1.0,0.3],[0.82,0.55,0.26],0.24,0.15],["c",[0.82,0.55,0.26],[0.84,0.14,0.25],0.13,0.095],["e",[0.88,0.06,0.25],[0.14,0.07,0.12],0],["c",[0.78,1.0,-0.3],[0.82,0.55,-0.26],0.24,0.15],["c",[0.82,0.55,-0.26],[0.84,0.14,-0.25],0.13,0.095],["e",[0.88,0.06,-0.25],[0.14,0.07,0.12],0]]},{"n":"hleg","k":0.06,"j":0.16,"P":[["c",[-0.85,1.15,0.34],[-1.0,0.65,0.3],0.31,0.19],["c",[-1.0,0.65,0.3],[-0.87,0.36,0.28],0.16,0.11],["c",[-0.87,0.36,0.28],[-0.9,0.12,0.27],0.11,0.095],["e",[-0.88,0.06,0.27],[0.14,0.07,0.12],0],["c",[-0.85,1.15,-0.34],[-1.0,0.65,-0.3],0.31,0.19],["c",[-1.0,0.65,-0.3],[-0.87,0.36,-0.28],0.16,0.11],["c",[-0.87,0.36,-0.28],[-0.9,0.12,-0.27],0.11,0.095],["e",[-0.88,0.06,-0.27],[0.14,0.07,0.12],0]]},{"n":"tail","k":0.04,"j":0.06,"P":[["c",[-1.3,1.38,0],[-1.52,1.1,0],0.045,0.035],["c",[-1.52,1.1,0],[-1.5,0.65,0],0.035,0.03],["e",[-1.5,0.55,0],[0.07,0.15,0.06],0]]}],BENV=[[-0.9, 0.22, -0.2, 0.85, 0.05, 1.8], [1.15, 0.18, -0.15, 0.8, 0.05, 1.5], [2.9, 0.14, -0.2, 0.85, 0.05, 1.7], [0.2, 1.1, 0.55, 0.85, 0.1, 1.5], [0, 3.2, 0.88, 1, 0.05, 1.1], [1.9, 0.5, -0.55, -0.28, 0.06, 0.7], [-1.6, 0.5, -0.55, -0.28, 0.06, 0.7], [0.5, 0.25, -0.9, -0.5, 0.08, 0.9], [-2.3, 0.3, -0.8, -0.4, 0.08, 0.8], [3.5, 0.35, -0.75, -0.35, 0.08, 0.8], [-0.2, 0.15, -0.95, -0.6, 0.05, 0.7]];
+/* The bull is a signed-distance sculpture (tapered capsules + ellipsoids, smooth-blended into one metal surface),
+   ray-marched on the GPU and lit with a procedural studio of softboxes. Edit BULL to reshape it. */
+function bullGLSL(B,E){
+ const f=n=>(+n).toFixed(4),v=a=>`vec3(${a.map(f).join(',')})`;
+ let s='float map(vec3 p){\n float d=0.;\n';
+ B.forEach((g,gi)=>{
+  let c=[0,0,0],n=0;const pts=q=>q[0]==='c'?[q[1],q[2]]:[q[1]];
+  g.P.forEach(q=>pts(q).forEach(a=>{c[0]+=a[0];c[1]+=a[1];c[2]+=a[2];n++}));c=c.map(x=>x/n);
+  let R=0;g.P.forEach(q=>pts(q).forEach(a=>{R=Math.max(R,Math.hypot(a[0]-c[0],a[1]-c[1],a[2]-c[2])+(q[0]==='c'?Math.max(q[3],q[4]):Math.max(...q[2])))}));
+  const ex=g.P.map(q=>q[0]==='c'?`sdRC(p,${v(q[1])},${v(q[2])},${f(q[3])},${f(q[4])})`:`sdE(p,${v(q[1])},${v(q[2])},${f(Math.cos(q[3]))},${f(Math.sin(q[3]))})`);
+  let body='  g='+ex[0]+';\n';for(let i=1;i<ex.length;i++)body+=`  g=smin(g,${ex[i]},${f(g.k)});\n`;
+  s+=` {float g=length(p-${v(c)})-${f(R+g.k)};\n if(g<.3){\n${body} }\n d=${gi?`smin(d,g,${f(g.j)})`:'g'};}\n`;
+ });
+ s+=' return d;\n}\n';
+ s+='vec3 env(vec3 d){float y=d.y;float az=atan(d.x,d.z);\n float c=y<0.?.012+.05*clamp(-y,0.,1.):.025+.09*clamp(y,0.,1.);\n float t=(y+.01)*14.;c+=exp(-t*t)*.9;\n float L=0.;\n';
+ E.forEach(e=>{s+=` L+=bx(az,${f(e[0])},${f(e[1])},y,${f(e[2])},${f(e[3])},${f(e[4])})*${f(e[5])};\n`});
+ return s+' return vec3(c)+L*vec3(.95,.97,1.);\n}\n';
+}
+const BHEAD=`precision highp float;
+uniform vec2 uRes;uniform vec3 uRo;uniform vec3 uF;uniform vec3 uR;uniform vec3 uU;
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float sdRC(vec3 p,vec3 a,vec3 b,float r1,float r2){
+ vec3 ba=b-a;float l2=dot(ba,ba);float rr=r1-r2;float a2=l2-rr*rr;float il2=1./l2;
+ vec3 pa=p-a;float y=dot(pa,ba);float z=y-l2;vec3 xv=pa*l2-ba*y;float x2=dot(xv,xv);
+ float y2=y*y*l2;float z2=z*z*l2;float k=sign(rr)*rr*rr*x2;
+ if(sign(z)*a2*z2>k)return sqrt(x2+z2)*il2-r2;
+ if(sign(y)*a2*y2<k)return sqrt(x2+y2)*il2-r1;
+ return (sqrt(max(x2*a2*il2,0.))+y*rr)*il2-r1;}
+float sdE(vec3 p,vec3 c,vec3 r,float cs,float sn){
+ vec3 q=p-c;q=vec3(cs*q.x-sn*q.y,sn*q.x+cs*q.y,q.z);
+ float k0=length(q/r);float k1=length(q/(r*r));return k0*(k0-1.)/max(k1,1e-6);}
+float bx(float az,float a0,float aw,float y,float y0,float y1,float s){
+ float da=abs(mod(az-a0+3.14159265,6.2831853)-3.14159265);
+ return clamp((aw-da)/s,0.,1.)*clamp((y-y0)/s,0.,1.)*clamp((y1-y)/s,0.,1.);}
+`;
+const BMAIN=`
+vec3 calcN(vec3 p){vec2 e=vec2(1.,-1.)*.0015;return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
+void main(){
+ vec2 uv=(2.*gl_FragCoord.xy-uRes)/uRes.y;
+ vec3 rd=normalize(uF+(uv.x*uR+uv.y*uU)*.33);
+ vec4 o=vec4(0.);
+ vec3 oc=uRo-vec3(.2,1.,0.);float b=dot(oc,rd),h=b*b-(dot(oc,oc)-7.);
+ bool hit=false;float t=0.;
+ if(h>0.){float sh=sqrt(h);t=max(-b-sh,0.);float tm=-b+sh;
+  for(int i=0;i<84;i++){float dd=map(uRo+rd*t);if(dd<.0012){hit=true;break;}t+=dd*.88;if(t>tm)break;}}
+ if(hit){
+  vec3 p=uRo+rd*t;vec3 n=calcN(p);vec3 r=reflect(rd,n);
+  float fr=pow(1.-clamp(-dot(rd,n),0.,1.),5.);
+  vec3 col=env(r)*vec3(.92,.94,1.)*(.78+.22*fr);
+  float ao=1.;for(int i=1;i<5;i++){float hk=.06*float(i);ao-=(hk-map(p+n*hk))*pow(.5,float(i))*1.4;}
+  col*=clamp(ao,.25,1.);
+  o=vec4(pow(clamp(col,0.,1.),vec3(.4545)),1.);
+ }else if(rd.y<-.0001){
+  float tf=-uRo.y/rd.y;vec2 q=(uRo+rd*tf).xz;
+  vec2 pq=(q-vec2(.2,0.))/vec2(3.4,2.4);float pool=exp(-dot(pq,pq)*1.5);
+  vec2 sq=q/vec2(1.7,.8);float sh=exp(-dot(sq,sq)*1.3);
+  float a=pool*(1.-.92*sh)*.45;
+  o=vec4(vec3(.2,.21,.25)*a,a);
+ }
+ gl_FragColor=o;
+}`;
+const T0=performance.now();let WENT=false;
+function go(){if(WENT)return;WENT=true;document.body.classList.add('go');setTimeout(()=>$('#loader').classList.add('off'),Math.max(0,(RM?0:1000)-(performance.now()-T0)))}
+setTimeout(go,4500);
+/* chrome torus: replaces the old sculpture's map(); the studio lighting env() is kept */
+function ringGLSL(src){
+ const i=src.indexOf('float map(vec3 p){'),j=src.indexOf('vec3 env(vec3 d)');
+ const map=`float map(vec3 p){
+ vec3 q=p-vec3(.2,.95,0.);
+ float a1=uT*.28,c1=cos(a1),s1=sin(a1);q.xz=mat2(c1,-s1,s1,c1)*q.xz;
+ float c2=cos(.95),s2=sin(.95);q.yz=mat2(c2,-s2,s2,c2)*q.yz;
+ vec2 w=vec2(length(q.xz)-1.0,q.y);
+ return (length(w)-.42)*.9;
+}
+`;
+ return src.slice(0,i)+map+src.slice(j);
+}
+function bull(){
+ const host=$('#stage'),fb=()=>{host.innerHTML='';go()};
+ try{
+  const c=document.createElement('canvas');
+  if(!(c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl')))throw 0;
+  const mobile=innerWidth<760;
+  const R=new THREE.WebGLRenderer({antialias:false,alpha:true,powerPreference:'high-performance'});
+  R.setClearColor(0x000000,0);
+  let q=mobile?.55:.85;const pr=()=>Math.min(devicePixelRatio||1,1.5)*q;
+  R.setPixelRatio(pr());host.appendChild(R.domElement);
+  const V=()=>new THREE.Vector3(),U={uT:{value:0},uRes:{value:new THREE.Vector2(1,1)},uRo:{value:V()},uF:{value:V()},uR:{value:V()},uU:{value:V()}};
+  const M=new THREE.ShaderMaterial({uniforms:U,vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:BHEAD+'uniform float uT;\n'+ringGLSL(bullGLSL(BULL,BENV))+BMAIN,blending:THREE.NoBlending,depthTest:false,depthWrite:false});
+  const S=new THREE.Scene(),cam=new THREE.Camera(),quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),M);quad.frustumCulled=false;S.add(quad);
+  const tgt=new THREE.Vector3(.2,.8,0);let asp=1.6;
+  const aim=(az,el,z)=>{
+   const D=Math.max(5.3,7.6/asp)*(z||1);
+   const ro=new THREE.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(D).add(tgt);
+   const f=tgt.clone().sub(ro).normalize(),r=new THREE.Vector3().crossVectors(f,new THREE.Vector3(0,1,0)).normalize(),u=new THREE.Vector3().crossVectors(r,f);
+   U.uRo.value.copy(ro);U.uF.value.copy(f);U.uR.value.copy(r);U.uU.value.copy(u);
+  };
+  const fit=()=>{R.setPixelRatio(pr());const w=host.clientWidth||1,h=host.clientHeight||1;R.setSize(w,h);asp=w/h;R.getDrawingBufferSize(U.uRes.value)};
+  fit();addEventListener('resize',fit);
+  let mx=0,my=0,sx=0,sy=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+  const clk=new THREE.Clock();let t0=null;const draw=T=>{U.uT.value=T;let k=1;if(t0!==null&&!RM){k=Math.min((T-t0)/4.5,1);k=1-Math.pow(1-k,3)}const w=1-k;aim(.5+Math.sin(T*.35)*.3+sx*.6+w*.7,.1-sy*.12+w*.1,1+w*.3);R.render(S,cam)};
+  if(RM){draw(0);go();return}
+  draw(0);requestAnimationFrame(()=>requestAnimationFrame(()=>{t0=clk.getElapsedTime();go()}));
+  /* adaptive resolution: if frames are slow, render fewer pixels instead of stuttering */
+  let fr=0,acc=0,last=performance.now();
+  (function loop(){
+   requestAnimationFrame(loop);const n=performance.now();
+   if(!vis||document.hidden){last=n;fr=0;acc=0;return}
+   acc+=n-last;last=n;if(++fr===45){const avg=acc/45;fr=0;acc=0;if(avg>30&&q>.38){q*=.82;fit()}}
+   sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
+   draw(clk.getElapsedTime());
+  })();
+ }catch(err){console.warn('[ZHOMA] 3D unavailable, showing still image',err);fb()}
+}
+
+/* ========= init ========= */
+applyLang();bull();route();
+
+setTimeout(()=>$('#loader').classList.add('off'),4000);
+</script>
+</body>
+</html>
